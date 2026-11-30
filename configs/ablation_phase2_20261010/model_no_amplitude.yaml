@@ -1,0 +1,18 @@
+# A3: phi(a_e) of eq. (3) replaced by a parameter-free zero projection, so the log-mean-square amplitude scalar cannot reach the fused representation
+# source: configs/modules_20260922/eeg_model_wavetoken_local.yaml; changed keys: ['ablation (added)']; every other key identical
+# expected parameter delta against the reference M-W model: -192; routed by src_sol/eeg_modules_ablation_20261009.py
+# protocol: docs/experiments/module_ablation_amendment_a3_20261010.md (amends docs/experiments/module_ablation_preregistration_20261009.md §3.2)
+n_classes: 5
+fs: 100
+epoch_seconds: 30
+model_dim: 96
+spectral_fmin: 0.5
+spectral_fmax: 45.0
+spectral_heads: 4
+spectral_layers: 1
+sequence_hidden: 96
+sequence_layers: 2
+dropout: 0.15
+contrastive_dim: 64
+wave_token_mode: local
+ablation: no_amplitude

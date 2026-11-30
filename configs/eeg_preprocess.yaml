@@ -1,0 +1,34 @@
+# 单通道 EEG 预处理配置。dataset 选择数据集，各数据集小节给出各自的
+# input_path / channel（及 SleepEDF 专有的 wake_pad_epochs）；信号参数
+# (target_fs / bandpass / filter_order) 两数据集共享。
+# output_path 若省略，自动派生为 data/EEG_{dataset}。
+#
+# 注意：本文件仅供 src_sol/eeg_preprocess.py 单数据集直跑使用。全量/缺漏 SHHS
+# 与 Sleep-EDF 的实际预处理统一走 data/preprocess.py（--dataset shhs_full |
+# shhs_partial | sleepedf），signal 参数从本文件的共享段读取，单一真源。
+# 全量 SHHS 原始 EDF 位于 ../data/polysomnography，已预处理产出 data/EEG_shhs。
+
+dataset: sleepedf                      # shhs | sleepedf（仅本脚本直跑时用）
+
+# 共享信号参数
+target_fs: 100                         # 重采样目标采样率 (Hz)
+bandpass_low: 0.3                      # 带通下限 (Hz)
+bandpass_high: 45.0                    # 带通上限 (Hz)
+filter_order: 4                        # Butterworth 阶数
+
+shhs:
+  input_path: ../data/polysomnography  # 原始 EDF + Profusion 标注根目录（5793 条 SHHS1）
+  output_path: data/EEG_shhs           # 每条记录一个 NPZ 的输出目录
+  channel: "EEG(sec)"                  # SHHS 中 EEG(sec)=C3-A2 导联
+
+sleepedf:
+  input_path: ../data/SleepEDF_raw_expanded_1.0.0  # PSG + Hypnogram 根目录
+  output_path: data/EEG_sleepedf       # 每条记录一个 NPZ 的输出目录
+  channel: "EEG Fpz-Cz"                # Sleep-EDF 单通道
+  wake_pad_epochs: 60                  # 睡眠期首尾各保留的 Wake epoch 数（60=±30min）
+
+sleepedf_pzoz:
+  input_path: ../data/SleepEDF_raw_expanded_1.0.0
+  output_path: data/EEG_sleepedf_pzoz
+  channel: "EEG Pz-Oz"
+  wake_pad_epochs: 60

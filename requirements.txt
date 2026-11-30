@@ -1,0 +1,12 @@
+# Environment the reported runs used: Python 3.10.20, CUDA 11.8, one NVIDIA GeForce RTX 3080.
+torch==2.5.1
+numpy==1.26.4
+scipy==1.15.2
+scikit-learn==1.7.2
+mne==1.4.2
+PyYAML==6.0.3
+tqdm==4.67.3
+# only needed by the two report-writing analysis scripts (local-context analysis, N2/N3 helper)
+matplotlib==3.10.9
+pandas==2.3.3
+markdown-it-py==4.0.0

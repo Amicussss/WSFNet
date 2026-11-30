@@ -1,0 +1,44 @@
+# seed extension (amendment A2): generated from u2_constant_seed42.yaml; only the seed line changed
+# U-Sleep normalisation replication, arm u2_constant, seed 2026
+# source: configs/backbone/usleep_c3_lr1e4_seed42.yaml; changed keys: ['split_csv', 'split_sha256', 'protocol', 'normalization + global_norm (added)']
+# run directory is a CLI argument (--run-dir), not a config key
+dataset: shhs_full
+split_csv: data/meta_data_shhs_official5463/split.csv
+split_identity_sha256: 88747470469fd054fe08496a5d2bc90721a9bdf764a40637d238be9400cb3432  # path-independent; see src_sol/eeg_eval.py split_identity_sha256
+model_config: configs/backbone/usleep_model.yaml
+upstream_commit: 85b8b5c9703c575569c5abcb45e6730192fb1496
+architecture: usleep
+input_mode: c3
+train_mode: c3
+alternate_data_dir: data/EEG_shhs_c4
+device: cuda:0
+seed: 2026
+batch_size: 16
+micro_batch_size: 2
+eval_batch_size: 2
+epochs: 60
+lr: 0.0001
+min_lr: 0.00001
+warmup_epochs: 3
+weight_decay: 0.01
+amp: true
+grad_clip_norm: 1.0
+class_weight_power: 0.25
+class_weight_max: 3.0
+label_smoothing: 0.05
+patience: 10
+min_delta: 0.0005
+random_lead_probability: 0.5
+num_workers: 0
+cache_size: 2
+file_cache_policy: drop_after_load
+log_every_steps: 100
+normalization: global_per_lead  # read only by src_sol/eeg_usleep_norm_20261015.py
+global_norm:  # copied verbatim from configs/official5463/mw_random_lead_globalnorm_seed42.yaml;
+              # NOT re-estimated, so this arm changes exactly one variable
+  c3_mean: -4.303552523024501e-12
+  c3_std: 1.9317810256325174e-05
+  c4_mean: 8.988909876855855e-12
+  c4_std: 1.983838501473656e-05
+  basis: 'identical to the 2026-09-29 treatment arm: medians of the 3,724 official-train
+    records. c4 keys are inert here (input_mode=c3) but the frozen wrapper requires them.'

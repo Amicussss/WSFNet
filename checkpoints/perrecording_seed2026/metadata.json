@@ -1,0 +1,14 @@
+{
+  "released_from": "perrecording_seed2026: best validation checkpoint of the archived run",
+  "seed": 2026,
+  "best_epoch": 19,
+  "best_validation_macro_f1_c3": 0.7958784084600349,
+  "source_checkpoint_sha256": "c3ff5b969fa650e8dad92d8a05ba244e9a2db78102471a0bb3322066834a8b6a",
+  "released_checkpoint_sha256": "fa4ce7861f6f24dfb359b263d3d731f582dae19784fb97be371e9838e5c4530f",
+  "split_identity_sha256": "88747470469fd054fe08496a5d2bc90721a9bdf764a40637d238be9400cb3432",
+  "python": "3.10.20",
+  "torch": "2.5.1",
+  "numpy": "1.26.4",
+  "cuda_version": "11.8",
+  "device_name": "NVIDIA GeForce RTX 3080"
+}

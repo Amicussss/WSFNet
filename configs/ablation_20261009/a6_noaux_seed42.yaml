@@ -1,0 +1,49 @@
+# A6 no-auxiliary-head: the per-epoch classifier loss term switched off (seed 42); docs/experiments/module_ablation_preregistration_20261009.md
+# source: configs/official5463/mw_random_lead_globalnorm_seed42.yaml; changed keys: ['auxiliary_loss_weight', 'preregistration', 'run_root']; every other key identical to the reference arm
+# capacity: inference graph unchanged; training objective loses one term
+dataset: shhs_full
+split_csv: data/meta_data_shhs_official5463/split.csv
+run_root: runs/eeg_train_shhs_official5463_abl_a6_noaux_seed42
+model_config: configs/modules_20260922/eeg_model_wavetoken_local.yaml
+architecture: single
+input_mode: c3
+alternate_data_dir: data/EEG_shhs_c4
+device: cuda:0
+seed: 42
+batch_size: 16
+epochs: 60
+lr: 0.0005
+min_lr: 1.0e-05
+warmup_epochs: 3
+weight_decay: 0.01
+amp: true
+grad_clip_norm: 1.0
+class_weight_power: 0.25
+class_weight_max: 3.0
+label_smoothing: 0.05
+auxiliary_loss_weight: 0.0
+contrastive_loss_weight: 0.05
+contrastive_temperature: 0.1
+monitor: macro_f1
+monitor_mode: max
+patience: 10
+min_delta: 0.0005
+num_workers: 1
+cache_size: 16
+file_cache_policy: drop_after_load
+kd_mode: random_lead
+kd_temperature: 2.0
+kd_alpha: 0.0
+random_lead_probability: 0.5
+teacher_checkpoint: null
+teacher_checkpoint_sha256: null
+teacher_model_config: null
+teacher_model_config_sha256: null
+normalization: global_per_lead  # read only by src_sol/eeg_norm_wrapper_20260929.py
+global_norm:  # medians of the 3,724 official-train records' stored record_mean/record_std (V)
+  c3_mean: -4.303552523024501e-12
+  c3_std: 1.9317810256325174e-05
+  c4_mean: 8.988909876855855e-12
+  c4_std: 1.983838501473656e-05
+  basis: median over data/meta_data_shhs_official5463 train records (C3 from official_mapping.csv, C4 from EEG_shhs_c4 NPZ)
+resume: null

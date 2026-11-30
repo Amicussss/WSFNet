@@ -1,0 +1,19 @@
+# EEG_Amicus：单通道时域-频域双分支 + 双向 GRU 上下文。
+# 键与 SOL/src_sol/eeg_model.py 的 EEG_Amicus.__init__ 一一对应（干净版，无 v3 扩展）。
+n_classes: 5
+fs: 100
+epoch_seconds: 30
+
+# epoch 内表征
+model_dim: 96
+spectral_fmin: 0.5
+spectral_fmax: 45.0
+spectral_heads: 4
+spectral_layers: 1
+
+# epoch 间上下文（双向 GRU）
+sequence_hidden: 96
+sequence_layers: 2
+
+dropout: 0.15
+contrastive_dim: 64

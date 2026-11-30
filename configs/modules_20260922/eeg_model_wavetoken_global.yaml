@@ -1,0 +1,15 @@
+# C-Wg control: same projection fed the epoch-mean waveform token
+# source: configs/eeg_model.yaml; changed keys: ['wave_token_mode']
+n_classes: 5
+fs: 100
+epoch_seconds: 30
+model_dim: 96
+spectral_fmin: 0.5
+spectral_fmax: 45.0
+spectral_heads: 4
+spectral_layers: 1
+sequence_hidden: 96
+sequence_layers: 2
+dropout: 0.15
+contrastive_dim: 64
+wave_token_mode: global

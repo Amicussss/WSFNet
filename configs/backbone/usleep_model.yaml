@@ -1,0 +1,7 @@
+n_classes: 5
+fs: 100
+epoch_seconds: 30
+depth: 12
+n_time_filters: 5
+complexity_factor: 1.67
+time_conv_size_s: 0.0703125

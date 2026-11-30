@@ -1,0 +1,27 @@
+# 记录级切分 + 定长滑窗清单。split/train/test 全程只吃 NPZ，与数据集无关，
+# 数据集差异只在预处理层。这里用 dataset 选择读哪份预处理产物。
+#
+# 切换数据集：改 dataset 即可（shhs_full / shhs_partial / sleepedf）。
+#   - data_dir  取 <dataset> 小节里的路径
+#   - out_dir   自动派生为 data/meta_data_<dataset>（下面留空则派生）
+dataset: shhs_full
+
+# 每数据集的预处理产物目录（每条记录一个 NPZ，含 x, y）
+# 三份产物都由 data/preprocess.py 生成，信号/标签/分段逻辑完全一致。
+shhs_full:
+  data_dir: data/EEG_shhs              # near-full SHHS1（5793 中成功预处理 5620 条）
+shhs_partial:
+  data_dir: data/EEG_shhs_partial      # 缺漏 SHHS（SHHS_raw_Origin，~1721 条）
+sleepedf:
+  data_dir: data/EEG_sleepedf          # 本仓库 preprocess.py 的 sleepedf 产物
+
+# 输出目录；留空则自动派生为 data/meta_data_<dataset>
+out_dir: null
+
+seed: 42
+train_ratio: 0.8
+val_ratio: 0.1                         # 其余 0.1 归 test
+
+seq_len: 200                           # 每个窗口的 epoch 数（与 MY 对齐）
+stride: 200                            # 窗口步长（=seq_len 即不重叠）
+include_last: true                     # 末尾不足一步时补一个贴到末尾的窗口

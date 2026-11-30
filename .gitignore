@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# recordings, preprocessed arrays and split manifests are built locally and never committed
+data/*
+!data/preprocess.py
+!data/README.md
+runs/
+# downloaded by eeg_sleepedf_author_protocol_20261019.py (CC-BY-NC-4.0, not redistributed here)
+third_party/xsleepnet_sc78_protocol_20261019/

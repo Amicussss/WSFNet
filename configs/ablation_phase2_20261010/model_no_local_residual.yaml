@@ -1,0 +1,18 @@
+# A5: the W_loc h_e residual of eq. (4) replaced by a parameter-free zero projection
+# source: configs/modules_20260922/eeg_model_wavetoken_local.yaml; changed keys: ['ablation (added)']; every other key identical
+# expected parameter delta against the reference M-W model: -18624; routed by src_sol/eeg_modules_ablation_20261009.py
+# protocol: docs/experiments/module_ablation_amendment_a3_20261010.md (amends docs/experiments/module_ablation_preregistration_20261009.md §3.2)
+n_classes: 5
+fs: 100
+epoch_seconds: 30
+model_dim: 96
+spectral_fmin: 0.5
+spectral_fmax: 45.0
+spectral_heads: 4
+spectral_layers: 1
+sequence_hidden: 96
+sequence_layers: 2
+dropout: 0.15
+contrastive_dim: 64
+wave_token_mode: local
+ablation: no_local_residual
